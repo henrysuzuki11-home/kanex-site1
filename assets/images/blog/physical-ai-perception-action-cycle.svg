@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 584" role="img" aria-label="フィジカルAIの認識・判断・動作・フィードバックのサイクル" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <rect width="380" height="584" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#0D1F3C">フィジカルAI：認識・判断・動作のサイクル</text>
+  <line x1="24" y1="46" x2="356" y2="46" stroke="#E5E7EB" stroke-width="1"/>
+  <g>
+    <g><rect x="40" y="62" width="300" height="46" rx="8" fill="#F3F4F6" stroke="#E5E7EB"/><text x="190" y="90" font-size="15" fill="#111827" text-anchor="middle">現実の世界（対象・周囲の状況）</text></g>
+    <path d="M190 110 L190 122" stroke="#E86D2B" stroke-width="2"/><path d="M190 124 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g><rect x="40" y="126" width="300" height="46" rx="8" fill="#EFF6FF" stroke="#BFD4FB"/><text x="190" y="154" font-size="15" fill="#111827" text-anchor="middle">センサー・カメラ（入力）</text></g>
+    <path d="M190 174 L190 186" stroke="#E86D2B" stroke-width="2"/><path d="M190 188 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g><rect x="40" y="190" width="300" height="46" rx="8" fill="#EFF6FF" stroke="#BFD4FB"/><text x="190" y="218" font-size="15" fill="#111827" text-anchor="middle">認識・状態推定</text></g>
+    <path d="M190 238 L190 250" stroke="#E86D2B" stroke-width="2"/><path d="M190 252 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g><rect x="40" y="254" width="300" height="46" rx="8" fill="#0D1F3C"/><text x="190" y="282" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">AIによる判断・行動計画</text></g>
+    <path d="M190 302 L190 314" stroke="#E86D2B" stroke-width="2"/><path d="M190 316 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g><rect x="40" y="318" width="300" height="46" rx="8" fill="#FFF5EF" stroke="#F5C9AE"/><text x="190" y="346" font-size="15" fill="#111827" text-anchor="middle">モーター・アクチュエーター</text></g>
+    <path d="M190 366 L190 378" stroke="#E86D2B" stroke-width="2"/><path d="M190 380 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g><rect x="40" y="382" width="300" height="46" rx="8" fill="#FFF5EF" stroke="#F5C9AE"/><text x="190" y="410" font-size="15" fill="#111827" text-anchor="middle">物理的な動作</text></g>
+  </g>
+  <!-- feedback loop -->
+  <path d="M40 405 C14 405 14 149 40 149" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M40 149 l-8 -4 v8 z" fill="#2563EB" transform="translate(8,0)"/>
+  <text x="20" y="278" font-size="11" fill="#2563EB" transform="rotate(-90 20 278)" text-anchor="middle">結果の観測・フィードバック</text>
+  <text x="24" y="456" font-size="11.5" fill="#6B7280">※フィードバックは精度向上やモデル改善に使われることがあります。</text>
+  <text x="24" y="473" font-size="11.5" fill="#6B7280">　ただし、すべてのシステムが稼働中に自動で学習するとは限りません。</text>
+  <text x="24" y="494" font-size="11.5" fill="#6B7280">※「フィジカルAI」の定義や実用化の段階は各社・研究機関で幅があります。</text>
+  <text x="24" y="534" font-size="10.5" fill="#9CA3AF">出典：一般的なロボット・AIの処理の流れをもとに作成（2026年12月）・株式会社カネックス</text>
+</svg>

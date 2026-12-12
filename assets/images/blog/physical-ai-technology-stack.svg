@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 560" role="img" aria-label="フィジカルAIを支える技術レイヤー（7層）とKANEX本業に関連し得る層" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <rect width="380" height="560" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#0D1F3C">フィジカルAIを支える技術レイヤー</text>
+  <line x1="24" y1="46" x2="356" y2="46" stroke="#E5E7EB" stroke-width="1"/>
+
+  <g font-size="13.5">
+    <g><rect x="24" y="60" width="332" height="44" rx="6" fill="#0D1F3C"/><text x="40" y="81" font-size="11" fill="#9DB2D6">LAYER 01</text><text x="40" y="96" fill="#FFFFFF">AIモデル・認識・推論</text></g>
+    <g><rect x="24" y="110" width="332" height="44" rx="6" fill="#1A2F5C"/><text x="40" y="131" font-size="11" fill="#9DB2D6">LAYER 02</text><text x="40" y="146" fill="#FFFFFF">シミュレーション・学習データ</text></g>
+    <g><rect x="24" y="160" width="332" height="44" rx="6" fill="#1A2F5C"/><text x="40" y="181" font-size="11" fill="#9DB2D6">LAYER 03</text><text x="40" y="196" fill="#FFFFFF">制御ソフトウェア・安全制御</text></g>
+    <g><rect x="24" y="210" width="332" height="44" rx="6" fill="#2563EB"/><text x="40" y="231" font-size="11" fill="#CFE0FC">LAYER 04</text><text x="40" y="246" fill="#FFFFFF">カメラ・センサー・エッジ computing</text></g>
+    <!-- KANEX-related layers highlighted -->
+    <g><rect x="24" y="260" width="332" height="44" rx="6" fill="#FFF5EF" stroke="#E86D2B" stroke-width="2"/><text x="40" y="281" font-size="11" fill="#C45A1E">LAYER 05</text><text x="40" y="296" fill="#111827">モーター・減速機・アクチュエーター・電源</text></g>
+    <g><rect x="24" y="310" width="332" height="44" rx="6" fill="#FFF5EF" stroke="#E86D2B" stroke-width="2"/><text x="40" y="331" font-size="11" fill="#C45A1E">LAYER 06</text><text x="40" y="346" fill="#111827">金属加工部品・筐体・機械構造・組立</text></g>
+    <g><rect x="24" y="360" width="332" height="44" rx="6" fill="#F3F4F6" stroke="#E5E7EB"/><text x="40" y="381" font-size="11" fill="#6B7280">LAYER 07</text><text x="40" y="396" fill="#111827">工場・物流・農業などの実際の用途</text></g>
+  </g>
+
+  <rect x="24" y="420" width="12" height="12" rx="2" fill="#FFF5EF" stroke="#E86D2B" stroke-width="2"/>
+  <text x="44" y="430" font-size="11.5" fill="#374151">＝部品調達・加工・電源など、製造の裏方が関わり得る層</text>
+  <text x="24" y="456" font-size="11.5" fill="#6B7280">※レイヤーは理解のための整理です。どの部品・技術に対応できるかは</text>
+  <text x="24" y="473" font-size="11.5" fill="#6B7280">　企業により異なり、KANEXがすべての層・部品に対応できるわけでは</text>
+  <text x="24" y="490" font-size="11.5" fill="#6B7280">　ありません。対応可否は個別にご相談ください。</text>
+  <text x="24" y="528" font-size="10.5" fill="#9CA3AF">出典：ロボット/フィジカルAIの一般的な構成をもとに作成（2026年12月）・株式会社カネックス</text>
+</svg>

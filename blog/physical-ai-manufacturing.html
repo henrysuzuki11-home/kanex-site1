@@ -120,6 +120,28 @@
     <h2>3. 従来型の産業ロボットとの違い</h2>
     <p>工場で長く使われてきた産業ロボットは、あらかじめ決めた動きを正確に繰り返す「ルールベース」の制御が中心でした。これに対しフィジカルAIは、カメラやセンサーの情報から状況を<strong>認識・推論</strong>し、ばらつきのある対象にも対応することを目指します。<strong>すべての産業用ロボットが無条件にフィジカルAIというわけではありません</strong>。決まった作業を高精度で繰り返す用途では、従来型のロボットや専用機のほうが適する場合も多くあります。</p>
 
+    <h3 style="font-size:17px;font-weight:700;color:var(--navy);margin:28px 0 10px;">生成AI・従来型ロボット・フィジカルAIの違い</h3>
+    <div style="overflow-x:auto;margin-bottom:6px;-webkit-overflow-scrolling:touch;">
+      <table style="border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.6;">
+        <thead><tr style="background:var(--navy);color:#fff;">
+          <th style="padding:9px 10px;text-align:left;border:1px solid var(--navy-mid);">観点</th>
+          <th style="padding:9px 10px;border:1px solid var(--navy-mid);">生成AI</th>
+          <th style="padding:9px 10px;border:1px solid var(--navy-mid);">従来型産業ロボット</th>
+          <th style="padding:9px 10px;border:1px solid var(--navy-mid);">フィジカルAI</th>
+        </tr></thead>
+        <tbody style="color:var(--gray-700);">
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">主な入力</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">テキスト・画像などのデータ</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">あらかじめ定めた指令</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">センサー・カメラの情報</td></tr>
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">主な出力</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">文章・画像・音声</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">決められた動作</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">状況に応じた動作</td></tr>
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">現実世界への作用</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">間接的（情報）</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">あり（固定的な動作）</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">あり（認識にもとづく）</td></tr>
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">環境変化への適応</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">—</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">苦手</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">目指す領域</td></tr>
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">学習・データの役割</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">中心</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">小さい</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">大きい（仕組みによる）</td></tr>
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">主な用途の例</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">文書・設計の補助など</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">繰り返しの加工・組立</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">可変な搬送・検査・補助</td></tr>
+          <tr><th style="padding:8px 10px;text-align:left;background:var(--gray-50);border:1px solid var(--gray-200);font-weight:600;">具体例</th><td style="padding:8px 10px;border:1px solid var(--gray-200);">文章・画像生成</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">定位置での溶接・塗装</td><td style="padding:8px 10px;border:1px solid var(--gray-200);">協働ロボット・AMR・外観検査</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11.5px;color:var(--gray-500);margin:0 0 20px;">※整理のためのイメージです。生成AIとフィジカルAIは重複し得る技術領域で、完全に排他的な分類ではありません。</p>
+
     <h2>4. 認識・判断・動作・学習のサイクル</h2>
     <p>フィジカルAIの働きは、おおまかに次のサイクルで考えられます。</p>
     <ul>
@@ -130,6 +152,11 @@
     </ul>
     <p>近年は、言語・画像の理解と動作を結びつける「VLA（Vision-Language-Action）」やロボット向けの基盤モデルといった研究も進んでいますが、どこまで実用化されているかは用途や製品によって大きく異なります。</p>
 
+    <figure style="margin:28px 0;">
+      <img src="../assets/images/blog/physical-ai-perception-action-cycle.svg" alt="フィジカルAIの認識・判断・動作・フィードバックのサイクル図" width="380" height="584" loading="lazy" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;border:1px solid var(--gray-200);border-radius:var(--radius);">
+      <figcaption style="font-size:12px;color:var(--gray-500);margin-top:8px;text-align:center;">認識〜動作〜フィードバックの流れ（イメージ図）。すべての仕組みが稼働中に自動学習するとは限りません。</figcaption>
+    </figure>
+
     <h2>5. 人型に限らない、産業での用途</h2>
     <p>フィジカルAIというと人型ロボットを思い浮かべがちですが、製造・物流の現場では人型以外の形が広く使われています。</p>
     <ul>
@@ -138,6 +165,11 @@
       <li>マシンビジョンによる外観検査・判別</li>
       <li>ピッキングや組み立ての補助</li>
     </ul>
+
+    <figure style="margin:28px 0;">
+      <img src="../assets/images/blog/physical-ai-technology-stack.svg" alt="フィジカルAIを支える技術レイヤー（7層）と、部品・加工・電源など製造の裏方が関わり得る層" width="380" height="560" loading="lazy" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto;border:1px solid var(--gray-200);border-radius:var(--radius);">
+      <figcaption style="font-size:12px;color:var(--gray-500);margin-top:8px;text-align:center;">フィジカルAIを支える技術レイヤー（イメージ図）。オレンジ枠は部品・加工・電源など製造の裏方が関わり得る層です。</figcaption>
+    </figure>
 
     <h2>6. 安全性・セキュリティと、中小製造業の対応</h2>
     <p>人のそばで動く機械には、安全対策（リスクアセスメント、停止の仕組み、作業エリアの設計）が欠かせません。ネットワークにつながる設備では、情報セキュリティも考慮が必要です。中小の製造業では、いきなり大規模に導入するのではなく、<strong>課題の整理→小さな実証（PoC）→対象工程の見極め</strong>という順で、適した工程から始めるのが現実的です。導入が目的化しないよう、効果を測りながら進めましょう。</p>
@@ -154,7 +186,7 @@
       <p style="font-size:14px;color:var(--gray-700);line-height:1.85;margin:0;">関連記事：<a href="genba-kanri-software.html" style="color:var(--blue);">建設業の現場管理ソフトとは</a>／<a href="chusho-nas-data-kanri.html" style="color:var(--blue);">中小企業のNAS導入とデータ管理</a>。電子基板・実装や精密工具は<a href="../electronics.html" style="color:var(--blue);">電子基板・実装</a>・<a href="../precision-tools.html" style="color:var(--blue);">精密工具・研磨工具</a>もご覧ください。</p>
     </div>
     <div style="margin-top:40px;padding:20px 24px;background:var(--blue-light);border-radius:var(--radius);border-left:4px solid var(--blue);">
-      <p style="font-size:13.5px;color:var(--gray-700);line-height:1.85;margin:0;">※株式会社カネックス（蒲郡市）は、AIロボットの設計・導入・販売を行う会社ではありません。電子基板・実装・ハーネスの製造や精密部品・工具の取り扱いを通じて、製造業の実務に役立つ情報をまとめています。</p>
+      <p style="font-size:13.5px;color:var(--gray-700);line-height:1.85;margin:0;">※株式会社カネックス（蒲郡市）では、製造業向けの電子基板・実装・ハーネスの製造や電子部品の調達、精密工具の取り扱いを行っています。試作部品や入手が難しい部品の調達など、製造・自動化に関わる部品まわりのご相談を承ります（AIロボット本体の設計・販売は行っておりません）。</p>
     </div>
   </div>
 

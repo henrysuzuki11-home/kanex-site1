@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 612" role="img" aria-label="建設業の安全書類業務フロー：工事受注から確認・更新までの6ステップ" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <rect width="380" height="612" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#0D1F3C">建設業の安全書類 業務フロー</text>
+  <line x1="24" y1="46" x2="356" y2="46" stroke="#E5E7EB" stroke-width="1"/>
+  <g>
+    <!-- step boxes -->
+    <g>
+      <rect x="28" y="60" width="324" height="52" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <circle cx="56" cy="86" r="15" fill="#0D1F3C"/><text x="56" y="91" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="82" y="91" font-size="15" fill="#111827">工事受注・現場決定</text>
+    </g>
+    <path d="M190 114 L190 128" stroke="#E86D2B" stroke-width="2"/><path d="M190 130 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g>
+      <rect x="28" y="132" width="324" height="52" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <circle cx="56" cy="158" r="15" fill="#0D1F3C"/><text x="56" y="163" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="82" y="163" font-size="15" fill="#111827">作業員・協力会社情報の収集</text>
+    </g>
+    <path d="M190 186 L190 200" stroke="#E86D2B" stroke-width="2"/><path d="M190 202 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g>
+      <rect x="28" y="204" width="324" height="52" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <circle cx="56" cy="230" r="15" fill="#0D1F3C"/><text x="56" y="235" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="82" y="235" font-size="15" fill="#111827">必要書類の整理</text>
+    </g>
+    <path d="M190 258 L190 272" stroke="#E86D2B" stroke-width="2"/><path d="M190 274 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g>
+      <rect x="28" y="276" width="324" height="52" rx="8" fill="#EFF6FF" stroke="#BFD4FB"/>
+      <circle cx="56" cy="302" r="15" fill="#2563EB"/><text x="56" y="307" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="82" y="300" font-size="15" fill="#111827">指定システムへの入力・登録</text>
+      <text x="82" y="316" font-size="11" fill="#6B7280">グリーンサイト / Buildee 等</text>
+    </g>
+    <path d="M190 330 L190 344" stroke="#E86D2B" stroke-width="2"/><path d="M190 346 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g>
+      <rect x="28" y="348" width="324" height="52" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+      <circle cx="56" cy="374" r="15" fill="#0D1F3C"/><text x="56" y="379" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+      <text x="82" y="379" font-size="15" fill="#111827">元請会社等への提出</text>
+    </g>
+    <path d="M190 402 L190 416" stroke="#E86D2B" stroke-width="2"/><path d="M190 418 l-5 -7 h10 z" fill="#E86D2B"/>
+    <g>
+      <rect x="28" y="420" width="324" height="52" rx="8" fill="#FFF5EF" stroke="#F5C9AE"/>
+      <circle cx="56" cy="446" r="15" fill="#E86D2B"/><text x="56" y="451" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+      <text x="82" y="451" font-size="15" fill="#111827">確認・修正・更新</text>
+    </g>
+  </g>
+  <text x="28" y="500" font-size="11.5" fill="#6B7280">※必要な書類や手順・提出先は、現場や元請会社に</text>
+  <text x="28" y="517" font-size="11.5" fill="#6B7280">　よって異なります。制度上の義務・元請ルール・任意</text>
+  <text x="28" y="534" font-size="11.5" fill="#6B7280">　利用の区別は個別にご確認ください。</text>
+  <text x="28" y="566" font-size="10.5" fill="#9CA3AF">出典：一般的な建設業の安全書類運用をもとに作成（2026年12月）</text>
+  <text x="28" y="582" font-size="10.5" fill="#9CA3AF">株式会社カネックス</text>
+</svg>

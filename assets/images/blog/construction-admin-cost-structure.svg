@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 540" role="img" aria-label="事務員雇用と外部事務代行の費用構造の比較" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <rect width="380" height="540" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#0D1F3C">事務員の雇用と事務代行：費用の構造</text>
+  <line x1="24" y1="46" x2="356" y2="46" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- A. 自社雇用 -->
+  <rect x="24" y="62" width="160" height="270" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <rect x="24" y="62" width="160" height="34" rx="10" fill="#0D1F3C"/>
+  <rect x="24" y="80" width="160" height="16" fill="#0D1F3C"/>
+  <text x="104" y="84" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">A. 事務員を雇用</text>
+  <g font-size="12.5" fill="#374151">
+    <text x="40" y="122">・給与</text>
+    <text x="40" y="146">・会社負担の社会保険料</text>
+    <text x="40" y="170">・採用費</text>
+    <text x="40" y="194">・教育・研修費</text>
+    <text x="40" y="218">・PC・業務環境</text>
+    <text x="40" y="242">・管理コスト</text>
+  </g>
+  <text x="40" y="282" font-size="11.5" fill="#6B7280">固定費になりやすいが、</text>
+  <text x="40" y="299" font-size="11.5" fill="#6B7280">安定して任せられる。</text>
+  <text x="40" y="316" font-size="11.5" fill="#6B7280">対応範囲は広い。</text>
+
+  <!-- B. 外部事務代行 -->
+  <rect x="196" y="62" width="160" height="270" rx="10" fill="#FFF5EF" stroke="#F5C9AE"/>
+  <rect x="196" y="62" width="160" height="34" rx="10" fill="#E86D2B"/>
+  <rect x="196" y="80" width="160" height="16" fill="#E86D2B"/>
+  <text x="276" y="84" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">B. 外部事務代行</text>
+  <g font-size="12.5" fill="#374151">
+    <text x="212" y="122">・基本契約料金</text>
+    <text x="212" y="146">・人数に応じた追加料金</text>
+    <text x="212" y="170">・オプション業務</text>
+    <text x="212" y="194">・外部システム利用料(実費)</text>
+    <text x="212" y="218">・契約期間の条件</text>
+    <text x="212" y="242">・自社の確認・連絡工数</text>
+  </g>
+  <text x="212" y="282" font-size="11.5" fill="#6B7280">変動費にしやすい一方、</text>
+  <text x="212" y="299" font-size="11.5" fill="#6B7280">対応できる業務範囲に</text>
+  <text x="212" y="316" font-size="11.5" fill="#6B7280">制限がある。</text>
+
+  <!-- masse reference -->
+  <rect x="24" y="348" width="332" height="56" rx="8" fill="#EFF6FF" stroke="#BFD4FB"/>
+  <text x="38" y="370" font-size="12.5" font-weight="700" fill="#0D1F3C">参考：建設業向け事務代行 masse（公式・2026年12月時点）</text>
+  <text x="38" y="390" font-size="12" fill="#374151">基本プラン 月額30,000円〜（税別・作業員3名まで）／追加人数・オプションは別途</text>
+
+  <text x="24" y="432" font-size="11.5" fill="#6B7280">※試算例：月額30,000円×12か月＝年額360,000円（税別）。ただし実際の</text>
+  <text x="24" y="449" font-size="11.5" fill="#6B7280">　契約期間・年間料金・追加費用は公式サイトでご確認ください。</text>
+  <text x="24" y="470" font-size="11.5" fill="#6B7280">※雇用と事務代行では、対応できる業務範囲や稼働時間が同等とは限りません。</text>
+  <text x="24" y="508" font-size="10.5" fill="#9CA3AF">出典：masse公式サイト（料金）／費用項目は一般的な事務体制をもとに作成（2026年12月）・株式会社カネックス</text>
+</svg>

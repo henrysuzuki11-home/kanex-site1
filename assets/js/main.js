@@ -29,6 +29,38 @@
     });
   }
 
+  /* ── Desktop dropdown nav (click + keyboard; hover handled by CSS) ── */
+  var navItems = document.querySelectorAll('.nav .nav-has-drop');
+  navItems.forEach(function (item) {
+    var btn = item.querySelector('.nav-top');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navItems.forEach(function (o) {
+        if (o !== item) { o.classList.remove('open'); var b = o.querySelector('.nav-top'); if (b) b.setAttribute('aria-expanded', 'false'); }
+      });
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { item.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.nav .nav-has-drop')) return;
+    navItems.forEach(function (o) { o.classList.remove('open'); var b = o.querySelector('.nav-top'); if (b) b.setAttribute('aria-expanded', 'false'); });
+  });
+
+  /* ── Mobile accordion nav ── */
+  document.querySelectorAll('.mobile-nav .mobile-nav-top').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var grp = btn.closest('.mnav-group');
+      if (!grp) return;
+      var open = grp.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
   /* ── Scroll reveal ── */
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window) {

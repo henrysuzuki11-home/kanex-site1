@@ -6,6 +6,9 @@
   <title>プライバシーポリシー｜株式会社カネックス</title>
   <link rel="icon" href="Photos/kanex-logo.png" type="image/png">
   <link rel="canonical" href="https://kanex.co.jp/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://kanex.co.jp/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://kanex.co.jp/en/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://kanex.co.jp/">
   <link rel="stylesheet" href="assets/css/style.css">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNG4VENQX7"></script>
@@ -25,36 +28,54 @@
           <span class="logo-sub">株式会社カネックス</span>
         </a>
       </div>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">ホーム</a>
-        <a href="construction.html" class="nav-link">法人向け施工</a>
-        <a href="residential.html" class="nav-link">家庭向けリフォーム</a>
-        <a href="electronics.html" class="nav-link">電子基板・実装</a>
-        <a href="precision-tools.html" class="nav-link">精密工具・研磨工具</a>
-        <a href="why-kanex.html" class="nav-link">選ばれる理由</a>
-        <a href="company.html" class="nav-link">会社概要</a>
-        <a href="president-message.html" class="nav-link">代表挨拶</a>
-        <a href="recruit.html" class="nav-link">採用情報</a>
-        <a href="blog.html" class="nav-link">お役立ち情報</a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <div class="nav-item nav-has-drop">
+          <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">製造・調達<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-drop" role="menu">
+            <a href="electronics.html" class="nav-drop-link" role="menuitem">電子基板・実装・ハーネス</a>
+            <a href="precision-tools.html" class="nav-drop-link" role="menuitem">精密工具・研磨工具</a>
+          </div>
+        </div>
+        <a href="construction.html" class="nav-link nav-top">建設・施工</a>
+        <a href="residential.html" class="nav-link nav-top">個人のお客様</a>
+        <div class="nav-item nav-has-drop">
+          <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">企業情報<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-drop" role="menu">
+            <a href="company.html" class="nav-drop-link" role="menuitem">会社概要</a>
+            <a href="why-kanex.html" class="nav-drop-link" role="menuitem">選ばれる理由</a>
+            <a href="president-message.html" class="nav-drop-link" role="menuitem">代表挨拶</a>
+            <a href="recruit.html" class="nav-drop-link" role="menuitem">採用情報</a>
+          </div>
+        </div>
+        <a href="blog.html" class="nav-link nav-top">お役立ち情報</a>
         <a href="contact.html" class="nav-cta">お問い合わせ</a>
       </nav>
       <div class="language-switcher"><a href="#" class="lang-active">JP</a></div>
       <button class="hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
     </div>
   </header>
-  <nav class="mobile-nav">
-    <a href="index.html" class="mobile-nav-link">ホーム</a>
-    <a href="construction.html" class="mobile-nav-link">法人向け施工</a>
-    <a href="residential.html" class="mobile-nav-link">家庭向けリフォーム</a>
-    <a href="electronics.html" class="mobile-nav-link">電子基板・実装</a>
-    <a href="precision-tools.html" class="mobile-nav-link">精密工具・研磨工具</a>
-    <a href="why-kanex.html" class="mobile-nav-link">選ばれる理由</a>
-    <a href="company.html" class="mobile-nav-link">会社概要</a>
-    <a href="president-message.html" class="mobile-nav-link">代表挨拶</a>
-    <a href="recruit.html" class="mobile-nav-link">採用情報</a>
-    <a href="blog.html" class="mobile-nav-link">お役立ち情報</a>
-    <a href="contact.html" class="mobile-nav-cta">お問い合わせ</a>
-  </nav>
+  <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+        <div class="mnav-group">
+          <button type="button" class="mobile-nav-top" aria-expanded="false">製造・調達<span class="mnav-caret" aria-hidden="true"></span></button>
+          <div class="mnav-sub">
+            <a href="electronics.html" class="mobile-nav-link">電子基板・実装・ハーネス</a>
+            <a href="precision-tools.html" class="mobile-nav-link">精密工具・研磨工具</a>
+          </div>
+        </div>
+        <a href="construction.html" class="mobile-nav-link">建設・施工</a>
+        <a href="residential.html" class="mobile-nav-link">個人のお客様</a>
+        <div class="mnav-group">
+          <button type="button" class="mobile-nav-top" aria-expanded="false">企業情報<span class="mnav-caret" aria-hidden="true"></span></button>
+          <div class="mnav-sub">
+            <a href="company.html" class="mobile-nav-link">会社概要</a>
+            <a href="why-kanex.html" class="mobile-nav-link">選ばれる理由</a>
+            <a href="president-message.html" class="mobile-nav-link">代表挨拶</a>
+            <a href="recruit.html" class="mobile-nav-link">採用情報</a>
+          </div>
+        </div>
+        <a href="blog.html" class="mobile-nav-link">お役立ち情報</a>
+        <a href="contact.html" class="mobile-nav-cta">お問い合わせ</a>
+      </nav>
   <section style="background:var(--navy);padding:120px 24px 52px;margin-top:68px;">
     <div style="max-width:760px;margin:0 auto;">
       <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.2em;color:rgba(255,255,255,0.34);margin-bottom:10px;">PRIVACY POLICY</span>

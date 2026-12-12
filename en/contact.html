@@ -132,6 +132,7 @@
       <style>
         .kx-en{display:grid;gap:18px;}
         .kx-en .fld{display:flex;flex-direction:column;gap:6px;}
+        .kx-en .fld[hidden]{display:none;}
         .kx-en label{font-size:13px;font-weight:700;color:var(--navy);}
         .kx-en .req{color:var(--orange);margin-left:2px;}
         .kx-en input,.kx-en select,.kx-en textarea{font-family:inherit;font-size:15px;color:var(--navy);background:var(--white);border:1.5px solid var(--gray-300);border-radius:8px;padding:12px 14px;width:100%;transition:border-color var(--t);}
@@ -152,6 +153,8 @@
         #kx-en-done{display:none;text-align:center;background:var(--green-light);border:1px solid #BBF7D0;border-radius:var(--radius);padding:40px 24px;}
         #kx-en-done h3{font-size:20px;color:var(--navy);margin-bottom:12px;font-weight:700;}
         #kx-en-done p{font-size:14px;color:var(--gray-700);line-height:1.9;}
+        #kx-en-done .kx-en-ref{display:none;margin:14px auto;background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:12px 22px;font-size:14px;color:var(--gray-700);max-width:360px;}
+        #kx-en-done .kx-en-ref b{color:var(--navy);letter-spacing:0.04em;}
       </style>
 
       <form id="kx-en-form" class="kx-en" novalidate>
@@ -169,15 +172,24 @@
           </select>
           <span class="emsg">Please select an inquiry type.</span>
         </div>
+        <div class="fld" id="en-customer-fld" data-cond="customer" hidden>
+          <label for="en-customer">Customer Type<span class="req">*</span></label>
+          <select id="en-customer" name="customer_type" disabled>
+            <option value="個人">Individual</option>
+            <option value="法人">Business</option>
+          </select>
+          <span class="emsg">Please select whether you are an individual or a business.</span>
+        </div>
         <div class="row2">
           <div class="fld" data-req>
             <label for="en-name">Full Name<span class="req">*</span></label>
             <input type="text" id="en-name" name="name" autocomplete="name" required>
             <span class="emsg">Please enter your name.</span>
           </div>
-          <div class="fld">
-            <label for="en-company">Company Name</label>
+          <div class="fld" id="en-company-fld">
+            <label for="en-company">Company Name<span class="req" id="en-company-req" hidden>*</span></label>
             <input type="text" id="en-company" name="company" autocomplete="organization">
+            <span class="emsg">Please enter your company name.</span>
           </div>
         </div>
         <div class="row2">
@@ -201,15 +213,21 @@
             <input type="tel" id="en-tel" name="tel" autocomplete="tel" inputmode="tel">
           </div>
         </div>
+        <div class="fld" id="en-position-fld" data-cond="position" hidden>
+          <label for="en-position">Position Applied For<span class="req">*</span></label>
+          <input type="text" id="en-position" name="desired_position" disabled>
+          <span class="emsg">Please enter the position you are applying for.</span>
+        </div>
         <div class="fld" data-req>
-          <label for="en-msg">Project Details<span class="req">*</span></label>
+          <label for="en-msg" id="en-msg-label">Project Details<span class="req">*</span></label>
           <textarea id="en-msg" name="message" required placeholder="Please describe your requirements, specifications, estimated quantities and project timeline."></textarea>
           <span class="emsg">Please describe your requirements.</span>
         </div>
         <p class="kx-en-note">For precision tool / industrial supply enquiries, please include the model number, application, quantity, desired delivery date and whether substitute products are acceptable where possible. Please do not include highly confidential drawings or specifications in this form &mdash; we can arrange secure sharing separately if needed.</p>
-        <label class="consent" id="en-consent"><input type="checkbox" name="privacy_agree" value="同意する" required> I have read and agree to the <a href="privacy.html" style="color:var(--blue);font-weight:700;">Privacy Policy</a>.<span class="req">*</span></label>
+        <label class="consent" id="en-consent"><input type="checkbox" name="privacy_consent" value="同意する" required> I have read and agree to the <a href="privacy.html" style="color:var(--blue);font-weight:700;">Privacy Policy</a>.<span class="req">*</span></label>
         <div class="kx-en-status" id="kx-en-status"></div>
-        <input type="hidden" name="source" value="">
+        <input type="hidden" name="language" value="en">
+        <input type="hidden" name="source" value="website-en">
         <input type="hidden" name="referrer" value="">
         <input type="hidden" name="utm_source" value="">
         <input type="hidden" name="utm_medium" value="">
@@ -218,7 +236,7 @@
         <input type="hidden" name="submitted_url" value="">
         <button type="submit" class="btn btn-nv btn-lg" id="en-submit" style="width:100%;justify-content:center;">Submit Inquiry</button>
       </form>
-      <div id="kx-en-done"><h3>Thank you for contacting KANEX.</h3><p>Your inquiry has been received. Our team will review your message and get back to you as appropriate.</p></div>
+      <div id="kx-en-done"><h3>Thank you for contacting KANEX.</h3><p>Your inquiry has been received.</p><p class="kx-en-ref" id="kx-en-ref">Reference Number: <b></b></p><p>Our team will review your message and contact you as appropriate.</p></div>
       <script>
       (function(){
         var GAS_URL='https://script.google.com/macros/s/AKfycbwiiAJiSfTyhamHCrrBFkIpVE4p-btzdI5NR--cOYxIo-LnGAXHEEGIishgmaGPwlAH/exec';
@@ -226,25 +244,80 @@
         var status=document.getElementById('kx-en-status');
         var done=document.getElementById('kx-en-done');
         var submit=document.getElementById('en-submit');
+        var typeSel=document.getElementById('en-type');
+        var custSel=document.getElementById('en-customer');
+        var custFld=document.getElementById('en-customer-fld');
+        var posInp=document.getElementById('en-position');
+        var posFld=document.getElementById('en-position-fld');
+        var compInp=document.getElementById('en-company');
+        var compFld=document.getElementById('en-company-fld');
+        var compReq=document.getElementById('en-company-req');
+        var msgLabel=document.getElementById('en-msg-label');
         var sending=false;
+        var CONSTRUCTION='\u30ea\u30d5\u30a9\u30fc\u30e0', CAREERS='\u63a1\u7528', BUSINESS='\u6cd5\u4eba';
+        var ERR={
+          TYPE_REQUIRED:'Please select an inquiry type.',
+          TYPE_INVALID:'The selected inquiry type is invalid. Please choose again.',
+          NAME_REQUIRED:'Please enter your name.',
+          EMAIL_REQUIRED:'Please enter your email address.',
+          EMAIL_INVALID:'Please enter a valid email address.',
+          MESSAGE_REQUIRED:'Please describe your requirements.',
+          RECRUIT_MESSAGE_REQUIRED:'Please include your message or self-introduction.',
+          MESSAGE_TOO_LONG:'Your message is too long. Please shorten it and try again.',
+          CUSTOMER_REQUIRED:'Please select whether you are an individual or a business.',
+          CUSTOMER_INVALID:'The selected customer type is invalid. Please choose again.',
+          COMPANY_REQUIRED:'Please enter your company name.',
+          POSITION_REQUIRED:'Please enter the position you are applying for.',
+          SUBMIT_FAILED:'We could not submit your inquiry. Please try again, or contact KANEX by phone (0533-58-1212).'
+        };
+        var UNCONFIRMED='We could not confirm receipt of your inquiry. Please contact KANEX before resubmitting (TEL 0533-58-1212).';
         function getParam(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';}
         function toCamel(k){return k.replace(/_([a-z])/g,function(_,c){return c.toUpperCase();});}
         function setHidden(n,v){var el=form.querySelector('input[name="'+n+'"]');if(el)el.value=v||'';}
         function fillTracking(){
-          var ref=document.referrer||'';var us=getParam('utm_source');var source=us;
-          if(!source){ if(!ref)source='direct'; else if(/google\./i.test(ref))source='google'; else if(ref.indexOf(location.host)!==-1)source='internal'; else source='referral'; }
-          setHidden('source',source);setHidden('referrer',ref);
-          setHidden('utm_source',us);setHidden('utm_medium',getParam('utm_medium'));setHidden('utm_campaign',getParam('utm_campaign'));
-          setHidden('page_referrer',ref);setHidden('submitted_url',location.href);
+          var ref=document.referrer||'';
+          setHidden('referrer',ref);setHidden('page_referrer',ref);setHidden('submitted_url',location.href);
+          setHidden('utm_source',getParam('utm_source'));setHidden('utm_medium',getParam('utm_medium'));setHidden('utm_campaign',getParam('utm_campaign'));
+          // source は英語フォーム識別のため website-en を維持（流入元は referrer に保持）
         }
+        function showFld(fld,inp,on){
+          fld.hidden=!on; inp.disabled=!on;
+          if(!on){ if(inp.tagName==='SELECT'){inp.selectedIndex=0;} else {inp.value='';} fld.classList.remove('err'); }
+        }
+        function refresh(){
+          var t=typeSel.value;
+          showFld(custFld,custSel,t===CONSTRUCTION);
+          showFld(posFld,posInp,t===CAREERS);
+          // Careers 用に本文ラベルを調整
+          msgLabel.childNodes[0].nodeValue = (t===CAREERS) ? 'Message / Self-introduction' : 'Project Details';
+          updateCompany();
+        }
+        function updateCompany(){
+          var business = (typeSel.value===CONSTRUCTION) && !custSel.disabled && custSel.value===BUSINESS;
+          if(compReq) compReq.hidden = !business;
+          compInp.setAttribute('data-businessreq', business ? '1':'');
+        }
+        typeSel.addEventListener('change',refresh);
+        custSel.addEventListener('change',updateCompany);
         function clearErr(){form.querySelectorAll('.fld.err,.consent.err').forEach(function(f){f.classList.remove('err');});}
+        function mark(fld){fld.classList.add('err');}
+        function fldOf(el){return el.closest('.fld')||el.closest('.consent');}
         function validate(){
           clearErr();var bad=[];
           form.querySelectorAll('[data-req]').forEach(function(f){
+            if(f.hidden)return;
             var el=f.querySelector('input,select,textarea');
-            if(!el.value.trim()){f.classList.add('err');bad.push(el);}
-            else if(f.hasAttribute('data-email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())){f.classList.add('err');bad.push(el);}
+            if(el.disabled)return;
+            if(!el.value.trim()){mark(f);bad.push(el);}
+            else if(f.hasAttribute('data-email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())){mark(f);bad.push(el);}
           });
+          // conditional: customer type (Construction)
+          if(typeSel.value===CONSTRUCTION && !custSel.disabled && !custSel.value){mark(custFld);bad.push(custSel);}
+          // conditional: company required for Business
+          if(compInp.getAttribute('data-businessreq')==='1' && !compInp.value.trim()){mark(compFld);bad.push(compInp);}
+          // conditional: desired position (Careers)
+          if(typeSel.value===CAREERS && !posInp.disabled && !posInp.value.trim()){mark(posFld);bad.push(posInp);}
+          // consent
           var c=document.getElementById('en-consent');var cb=c.querySelector('input');
           if(!cb.checked){c.classList.add('err');bad.push(cb);}
           return bad;
@@ -258,9 +331,9 @@
           fillTracking();
           var country=(document.getElementById('en-country').value||'').trim();
           var msgEl=form.querySelector('textarea[name="message"]');var orig=msgEl.value;
-          var prefix='[Inquiry via English contact form]';
-          if(country)prefix+='\nCountry/Region: '+country;
-          msgEl.value=prefix+'\n\n'+orig;
+          var pfx='[Inquiry via English contact form]';
+          if(country)pfx+='\nCountry/Region: '+country;
+          msgEl.value=pfx+'\n\n'+orig;
           sending=true;submit.disabled=true;var lbl=submit.textContent;submit.textContent='Submitting your inquiry\u2026';
           status.className='kx-en-status';status.textContent='';
           var fd=new FormData(form);var body=new URLSearchParams();
@@ -269,19 +342,29 @@
             .then(function(res){return res.text().then(function(t){return{ok:res.ok,text:t};});})
             .then(function(r){
               var j=null;try{j=JSON.parse(r.text);}catch(_){}
-              var ok=!!(j&&(j.success===true||j.result==='success'));
-              if(ok){ try{if(typeof window.gtag==='function'){window.gtag('event','form_submit',{inquiry_type:'en',page_path:location.pathname});window.gtag('event','generate_lead',{inquiry_type:'en'});}}catch(_){ }
-                form.style.display='none';done.style.display='block';done.scrollIntoView({behavior:'smooth',block:'center'});return; }
-              msgEl.value=orig;
-              if(r.ok&&j&&j.success===false&&j.message){status.className='kx-en-status err';status.textContent=String(j.message);return;}
-              throw new Error('unexpected');
+              msgEl.value=orig; // 本文を復元（再送時の二重プレフィックス防止）
+              if(j&&j.success===true&&(j.inquiryId||j.id||j.inquiry_id)){
+                var id=j.inquiryId||j.id||j.inquiry_id;
+                try{if(typeof window.gtag==='function'){window.gtag('event','form_submit',{inquiry_type:'en',page_path:location.pathname});window.gtag('event','generate_lead',{inquiry_type:'en'});}}catch(_){ }
+                var ref=document.getElementById('kx-en-ref');
+                if(id){ref.style.display='block';ref.querySelector('b').textContent=String(id).replace(/[<>&]/g,'');}
+                form.style.display='none';done.style.display='block';done.scrollIntoView({behavior:'smooth',block:'center'});return;
+              }
+              if(j&&j.success===false){
+                status.className='kx-en-status err';
+                status.textContent=ERR[j.code] || UNCONFIRMED;  // 日本語内部メッセージは出さない
+                return;
+              }
+              // 応答不正・非JSON・success無しでID無し → 受付不確定（保存済みの可能性あり、盲目的再送しない）
+              status.className='kx-en-status err';status.textContent=UNCONFIRMED;
             })
             .catch(function(){
               msgEl.value=orig;
-              if(!status.textContent){status.className='kx-en-status err';status.innerHTML='We were unable to submit your inquiry. Please try again, or contact us by phone (<a href="tel:0533581212" style="color:inherit;font-weight:700;">0533-58-1212</a>).';}
+              status.className='kx-en-status err';status.innerHTML=UNCONFIRMED.replace('0533-58-1212','<a href="tel:0533581212" style="color:inherit;font-weight:700;">0533-58-1212</a>');
             })
             .then(function(){sending=false;submit.disabled=false;submit.textContent=lbl;});
         });
+        refresh();
       })();
       </script>
       <div style="text-align:center;margin-bottom:24px;">
